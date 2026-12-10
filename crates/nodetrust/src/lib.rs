@@ -7,7 +7,7 @@ pub mod proof;
 pub mod proto;
 pub mod wire;
 
-#[cfg(feature = "native")]
+#[cfg(feature = "client")]
 pub mod client;
 #[cfg(feature = "native")]
 pub mod config;
@@ -15,7 +15,7 @@ pub mod config;
 pub mod node;
 #[cfg(feature = "native")]
 pub mod server;
-#[cfg(feature = "native")]
+#[cfg(feature = "client")]
 pub mod tlskey;
-#[cfg(feature = "native")]
+#[cfg(feature = "client")]
 pub mod wss;

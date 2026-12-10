@@ -18,6 +18,7 @@ wire format is described in [PROTOCOL.md](PROTOCOL.md).
 | Path | What |
 |---|---|
 | `crates/nodetrust` | library + `nodetrust` binary: `dns`, `proof`, `issue`, `client`, `keygen`, `pubkey`, `ping`, `debug …` |
+| `crates/nodetrust` with `default-features = false, features = ["client"]` | the client for another libp2p swarm: implement `client::Host`, then `client::obtain`, `wss::WssListener`, `client::external_addrs`, `discovery` |
 | `crates/nodetrust-web` | wasm32 browser client (`start(issuer, onPeer, onConnect)`) |
 | `js/` | `libp2p-nodetrust` npm package: Node client (issuance, WSS, renewal), browser discovery, `nodetrust-js` CLI |
 | `js/demo/` | demo page that switches between the JS and wasm clients (`?impl=js\|wasm&issuer=…`) |

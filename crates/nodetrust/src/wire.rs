@@ -1,11 +1,13 @@
 //! Length-prefixed (unsigned varint) protobuf framing over a libp2p stream.
 
-use std::io;
+use std::{io, time::Duration};
 
 use futures::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 
 /// Upper bound for a single message; certificate chains are a few KiB.
 pub const MAX_MESSAGE: usize = 256 * 1024;
+
+pub const REQUEST_TIMEOUT: Duration = Duration::from_secs(30);
 
 pub async fn write<M: prost::Message, S: AsyncWrite + Unpin>(io: &mut S, msg: &M) -> io::Result<()> {
     io.write_all(&msg.encode_length_delimited_to_vec()).await?;

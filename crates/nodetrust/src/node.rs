@@ -22,9 +22,11 @@ use libp2p::{
 };
 use tokio::sync::{mpsc, oneshot};
 
-use crate::{discovery, wire, wss};
-
-pub const REQUEST_TIMEOUT: Duration = Duration::from_secs(30);
+use crate::{
+    client, discovery,
+    wire::{self, REQUEST_TIMEOUT},
+    wss,
+};
 
 pub use behaviour::{Behaviour, BehaviourEvent};
 mod behaviour {
@@ -221,6 +223,17 @@ impl Node {
             }
         });
         Ok(())
+    }
+}
+
+impl client::Host for Node {
+    fn peer_id(&self) -> PeerId {
+        self.peer_id
+    }
+
+    async fn open(&self, addr: &Multiaddr, protocol: StreamProtocol) -> anyhow::Result<libp2p::Stream> {
+        let peer = self.dial(addr).await?;
+        Ok(self.control.clone().open_stream(peer, protocol).await?)
     }
 }
 

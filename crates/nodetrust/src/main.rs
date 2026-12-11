@@ -93,6 +93,11 @@ enum Debug {
 
 fn main() -> anyhow::Result<()> {
     let cli = Cli::parse();
+    // rustls has both ring (rcgen, instant-acme) and aws-lc-rs (wss) compiled in, so it can't pick
+    // a default for configs built without an explicit provider.
+    rustls::crypto::aws_lc_rs::default_provider()
+        .install_default()
+        .map_err(|_| anyhow::anyhow!("a rustls crypto provider is already installed"))?;
     #[cfg(feature = "sentry")]
     let _sentry = init_logging();
     #[cfg(not(feature = "sentry"))]

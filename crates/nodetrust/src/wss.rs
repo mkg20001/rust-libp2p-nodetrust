@@ -36,7 +36,7 @@ impl CertHandle {
         let chain = rustls_pemfile::certs(&mut chain_pem.as_bytes()).collect::<Result<Vec<_>, _>>()?;
         let key = rustls_pemfile::private_key(&mut key_pem.as_bytes())?
             .ok_or_else(|| anyhow::anyhow!("no private key in PEM"))?;
-        let provider = rustls::crypto::ring::default_provider();
+        let provider = rustls::crypto::aws_lc_rs::default_provider();
         let ck = CertifiedKey::from_der(chain, key, &provider)?;
         self.0.store(Some(Arc::new(ck)));
         Ok(())
@@ -56,7 +56,7 @@ pub struct WssListener {
 
 impl WssListener {
     pub fn new(cert: CertHandle) -> anyhow::Result<Self> {
-        let cfg = ServerConfig::builder_with_provider(rustls::crypto::ring::default_provider().into())
+        let cfg = ServerConfig::builder_with_provider(rustls::crypto::aws_lc_rs::default_provider().into())
             .with_safe_default_protocol_versions()?
             .with_no_client_auth()
             .with_cert_resolver(Arc::new(cert));
